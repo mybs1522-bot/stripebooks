@@ -48,17 +48,21 @@ export const SuccessPage: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-4">
                     <h1 className="text-3xl font-display font-black text-gray-900 leading-tight">
                         Order Confirmed!
                     </h1>
-                    <p className="text-gray-500 font-medium">
+                    <p className="text-gray-500 font-medium text-lg">
                         Your interior design book collection is ready for you.
                     </p>
                 </div>
 
                 <div className="bg-gray-50 rounded-2xl p-4 text-sm text-gray-600 font-medium border border-gray-100 italic">
-                    "We've also sent the download links to <strong>{email || 'your email'}</strong> just in case."
+                    {email ? (
+                        <span>"We've also sent the download links to <strong>{email}</strong> just in case."</span>
+                    ) : (
+                        <span>"We've also sent the download links to your purchase email address just in case."</span>
+                    )}
                 </div>
 
                 {/* Primary CTA */}

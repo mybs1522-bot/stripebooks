@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { CheckoutPage } from './components/CheckoutPage';
 import { SuccessPage } from './components/SuccessPage';
 import { AdminModal } from './components/AdminModal';
 import { LoginModal } from './components/LoginModal';
@@ -63,13 +62,11 @@ const App: React.FC = () => {
   }, []);
 
   // Routing
-  if (currentPath === '/checkout') return <CheckoutPage />;
   if (currentPath.startsWith('/success')) return <SuccessPage />;
 
   const navigateToCheckout = () => {
-    window.scrollTo(0, 0);
-    window.history.pushState({}, '', '/checkout');
-    setCurrentPath('/checkout');
+    // Redirect to Stripe Hosted Checkout Page
+    window.location.href = 'https://buy.stripe.com/3cI9AT0I23A17lh5rbfUQ0i';
   };
 
   return (
